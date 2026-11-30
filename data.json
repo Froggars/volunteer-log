@@ -12,6 +12,10 @@
         {
           "id": "cubs-cause-chaos",
           "name": "Cubs Cause Chaos"
+        },
+        {
+          "id": "training-courses",
+          "name": "Training Courses"
         }
       ]
     },
@@ -373,6 +377,19 @@
       "endDate": "2026-11-23",
       "evidence": [],
       "createdAt": 1796044273282
+    },
+    {
+      "id": "mx3afclrw2t9",
+      "activityId": "cubs-yl",
+      "activity": "Cubs YL",
+      "referenceId": "training-courses",
+      "reference": "Training Courses",
+      "hours": 6,
+      "assessor": "Louise O'Gorman",
+      "startDate": "2026-11-29",
+      "endDate": "2026-11-29",
+      "evidence": [],
+      "createdAt": 1796044338534
     }
   ]
 }
