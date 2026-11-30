@@ -403,6 +403,19 @@
       "endDate": "2026-11-30",
       "evidence": [],
       "createdAt": 1796073126846
+    },
+    {
+      "id": "mx3sm75d58o9",
+      "activityId": "hws-esports-coordinator",
+      "activity": "HWS ESports Coordinator",
+      "referenceId": "weekly",
+      "reference": "Weekly",
+      "hours": 1,
+      "assessor": "Michael Constantino",
+      "startDate": "2026-11-30",
+      "endDate": "2026-11-30",
+      "evidence": [],
+      "createdAt": 1796074891043
     }
   ]
 }
