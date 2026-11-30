@@ -83,6 +83,10 @@
         {
           "id": "weekly",
           "name": "Weekly"
+        },
+        {
+          "id": "musical-theatre-showcase-rehearsals",
+          "name": "Musical Theatre Showcase Rehearsals"
         }
       ]
     }
@@ -440,6 +444,19 @@
       "endDate": "2026-11-26",
       "evidence": [],
       "createdAt": 1796075023445
+    },
+    {
+      "id": "mx3u4ykacoe0",
+      "activityId": "backstage",
+      "activity": "Backstage",
+      "referenceId": "musical-theatre-showcase-rehearsals",
+      "reference": "Musical Theatre Showcase Rehearsals",
+      "hours": 6,
+      "assessor": "Celia Bisceglie / Bea Cassidy",
+      "startDate": "2026-11-04",
+      "endDate": "2026-11-25",
+      "evidence": [],
+      "createdAt": 1796077446147
     }
   ]
 }
