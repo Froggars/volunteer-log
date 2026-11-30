@@ -390,6 +390,19 @@
       "endDate": "2026-11-29",
       "evidence": [],
       "createdAt": 1796044338534
+    },
+    {
+      "id": "mx3rkdrdh8ou",
+      "activityId": "cubs-yl",
+      "activity": "Cubs YL",
+      "referenceId": "weekly",
+      "reference": "Weekly",
+      "hours": 1.75,
+      "assessor": "Susan Baker",
+      "startDate": "2026-11-30",
+      "endDate": "2026-11-30",
+      "evidence": [],
+      "createdAt": 1796073126846
     }
   ]
 }
