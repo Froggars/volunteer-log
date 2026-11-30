@@ -360,6 +360,19 @@
       "endDate": "2026-11-23",
       "evidence": [],
       "createdAt": 1795466016011
+    },
+    {
+      "id": "mx3ady6hvzxk",
+      "activityId": "hws-esports-coordinator",
+      "activity": "HWS ESports Coordinator",
+      "referenceId": "taster-tryouts",
+      "reference": "Taster / Tryouts",
+      "hours": 1.2,
+      "assessor": "Michael Constantino",
+      "startDate": "2026-11-23",
+      "endDate": "2026-11-23",
+      "evidence": [],
+      "createdAt": 1796044273282
     }
   ]
 }
