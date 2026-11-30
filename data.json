@@ -74,6 +74,17 @@
           "name": "SEND Tour"
         }
       ]
+    },
+    {
+      "id": "backstage",
+      "name": "Backstage",
+      "description": "Backstage for the school productions",
+      "refs": [
+        {
+          "id": "weekly",
+          "name": "Weekly"
+        }
+      ]
     }
   ],
   "logs": [
@@ -416,6 +427,19 @@
       "endDate": "2026-11-30",
       "evidence": [],
       "createdAt": 1796074891043
+    },
+    {
+      "id": "mx3sp14pvx73",
+      "activityId": "backstage",
+      "activity": "Backstage",
+      "referenceId": "weekly",
+      "reference": "Weekly",
+      "hours": 12,
+      "assessor": "John Tuffen",
+      "startDate": "2026-09-01",
+      "endDate": "2026-11-26",
+      "evidence": [],
+      "createdAt": 1796075023445
     }
   ]
 }
