@@ -380,13 +380,15 @@
       "activity": "DSP",
       "referenceId": "summer-sail-2026",
       "reference": "Refit Weekends",
+      "category": "Community Service",
       "hours": 7.5,
+      "assessorId": "david-christian-nigel-spiers",
       "assessor": "David Christian / Nigel Spiers",
       "startDate": "2026-11-22",
       "endDate": "2026-11-22",
       "evidence": [],
       "createdAt": 1795452738591,
-      "assessorId": "david-christian-nigel-spiers"
+      "updatedAt": 1796317657429
     },
     {
       "id": "mwtq3w33geev",
