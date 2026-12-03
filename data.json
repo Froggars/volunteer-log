@@ -422,13 +422,15 @@
       "activity": "Cubs YL",
       "referenceId": "training-courses",
       "reference": "Training Courses",
+      "category": "Community Service",
       "hours": 6,
+      "assessorId": "louise-o-gorman",
       "assessor": "Louise O'Gorman",
       "startDate": "2026-11-29",
       "endDate": "2026-11-29",
       "evidence": [],
       "createdAt": 1796044338534,
-      "assessorId": "louise-o-gorman"
+      "updatedAt": 1796317633917
     },
     {
       "id": "mx3rkdrdh8ou",
