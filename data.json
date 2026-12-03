@@ -297,13 +297,15 @@
       "activity": "Cubs YL",
       "referenceId": "weekly",
       "reference": "Weekly",
+      "category": "Community Service",
       "hours": 1.5,
+      "assessorId": "susan-baker",
       "assessor": "Susan Baker",
       "startDate": "2026-10-12",
       "endDate": "2026-10-12",
       "evidence": [],
       "createdAt": 1792770191301,
-      "assessorId": "susan-baker"
+      "updatedAt": 1796317748673
     },
     {
       "id": "mvztnnfgcu5b",
