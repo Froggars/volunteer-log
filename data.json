@@ -98,13 +98,15 @@
       "activity": "Cubs YL",
       "referenceId": "cubs-cause-chaos",
       "reference": "Cubs Cause Chaos",
+      "category": "Community Service",
       "hours": 47,
+      "assessorId": "susan-baker",
       "assessor": "Susan Baker",
       "startDate": "2026-09-18",
       "endDate": "2026-09-20",
       "evidence": [],
       "createdAt": 1790807445064,
-      "assessorId": "susan-baker"
+      "updatedAt": 1796317867807
     },
     {
       "id": "muvtu39txia0",
