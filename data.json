@@ -470,6 +470,19 @@
       "endDate": "2026-12-02",
       "evidence": [],
       "createdAt": 1796314563097
+    },
+    {
+      "id": "mx7rbribm5db",
+      "activityId": "backstage",
+      "activity": "Backstage",
+      "referenceId": "weekly",
+      "reference": "Weekly",
+      "hours": 1,
+      "assessor": "John Tuffen",
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-03",
+      "evidence": [],
+      "createdAt": 1796314589443
     }
   ]
 }
