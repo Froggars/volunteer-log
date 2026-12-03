@@ -181,7 +181,7 @@
       "category": "School Leadership",
       "hours": 1,
       "assessorId": "miss-clegg",
-      "assessor": "Miss Clegg?",
+      "assessor": "Miss Clegg",
       "startDate": "2026-09-16",
       "endDate": "2026-09-16",
       "evidence": [],
@@ -588,7 +588,7 @@
     },
     {
       "id": "miss-clegg",
-      "name": "Miss Clegg?"
+      "name": "Miss Clegg"
     },
     {
       "id": "miss-greelish",
