@@ -103,7 +103,8 @@
       "startDate": "2026-09-18",
       "endDate": "2026-09-20",
       "evidence": [],
-      "createdAt": 1790807445064
+      "createdAt": 1790807445064,
+      "assessorId": "susan-baker"
     },
     {
       "id": "muvtu39txia0",
@@ -116,7 +117,8 @@
       "startDate": "2026-10-05",
       "endDate": "2026-10-05",
       "evidence": [],
-      "createdAt": 1791239644800
+      "createdAt": 1791239644800,
+      "assessorId": "susan-baker"
     },
     {
       "id": "muvu0h1332yh",
@@ -129,7 +131,8 @@
       "startDate": "2026-10-05",
       "endDate": "2026-10-05",
       "evidence": [],
-      "createdAt": 1791239942597
+      "createdAt": 1791239942597,
+      "assessorId": "mrs-greelish"
     },
     {
       "id": "muvu4ir9yfta",
@@ -142,7 +145,8 @@
       "startDate": "2026-09-24",
       "endDate": "2026-09-24",
       "evidence": [],
-      "createdAt": 1791240131363
+      "createdAt": 1791240131363,
+      "assessorId": "mr-constantino"
     },
     {
       "id": "muvu6lpddaym",
@@ -155,7 +159,8 @@
       "startDate": "2026-10-05",
       "endDate": "2026-10-05",
       "evidence": [],
-      "createdAt": 1791240228587
+      "createdAt": 1791240228587,
+      "assessorId": "mr-constantino"
     },
     {
       "id": "muvudbuno40k",
@@ -169,7 +174,8 @@
       "endDate": "2026-09-16",
       "evidence": [],
       "createdAt": 1791240542427,
-      "updatedAt": 1791835624624
+      "updatedAt": 1791835624624,
+      "assessorId": "miss-clegg"
     },
     {
       "id": "mv5oig22thtq",
@@ -182,7 +188,8 @@
       "startDate": "2026-10-12",
       "endDate": "2026-10-12",
       "evidence": [],
-      "createdAt": 1791835365211
+      "createdAt": 1791835365211,
+      "assessorId": "mr-constantino"
     },
     {
       "id": "mv5ojc3py3bp",
@@ -195,7 +202,8 @@
       "startDate": "2026-10-12",
       "endDate": "2026-10-12",
       "evidence": [],
-      "createdAt": 1791835406744
+      "createdAt": 1791835406744,
+      "assessorId": "miss-greelish"
     },
     {
       "id": "mv5onare27cl",
@@ -208,7 +216,8 @@
       "startDate": "2026-10-12",
       "endDate": "2026-10-12",
       "evidence": [],
-      "createdAt": 1791835591660
+      "createdAt": 1791835591660,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mvk0z0l4bfz5",
@@ -221,7 +230,8 @@
       "startDate": "2026-10-20",
       "endDate": "2026-10-22",
       "evidence": [],
-      "createdAt": 1792702820239
+      "createdAt": 1792702820239,
+      "assessorId": "richard-sawyer"
     },
     {
       "id": "mvl509quggl3",
@@ -234,7 +244,8 @@
       "startDate": "2026-09-15",
       "endDate": "2026-09-15",
       "evidence": [],
-      "createdAt": 1792770063607
+      "createdAt": 1792770063607,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mvl50x7b3sr7",
@@ -247,7 +258,8 @@
       "startDate": "2026-09-21",
       "endDate": "2026-09-21",
       "evidence": [],
-      "createdAt": 1792770093838
+      "createdAt": 1792770093838,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mvl51xelhe81",
@@ -260,7 +272,8 @@
       "startDate": "2026-09-28",
       "endDate": "2026-09-28",
       "evidence": [],
-      "createdAt": 1792770140716
+      "createdAt": 1792770140716,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mvl52ndxmq64",
@@ -273,7 +286,8 @@
       "startDate": "2026-10-05",
       "endDate": "2026-10-05",
       "evidence": [],
-      "createdAt": 1792770174404
+      "createdAt": 1792770174404,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mvl530eflrel",
@@ -286,7 +300,8 @@
       "startDate": "2026-10-12",
       "endDate": "2026-10-12",
       "evidence": [],
-      "createdAt": 1792770191301
+      "createdAt": 1792770191301,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mvztnnfgcu5b",
@@ -299,7 +314,8 @@
       "startDate": "2026-11-02",
       "endDate": "2026-11-02",
       "evidence": [],
-      "createdAt": 1793657991322
+      "createdAt": 1793657991322,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mw9ir3u1b0i4",
@@ -313,7 +329,8 @@
       "endDate": "2026-11-08",
       "evidence": [],
       "createdAt": 1794244338693,
-      "updatedAt": 1794244441215
+      "updatedAt": 1794244441215,
+      "assessorId": "mr-constantino"
     },
     {
       "id": "mwb1b8he31mz",
@@ -326,7 +343,8 @@
       "startDate": "2026-11-09",
       "endDate": "2026-11-09",
       "evidence": [],
-      "createdAt": 1794335977138
+      "createdAt": 1794335977138,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mwnt46sx94zn",
@@ -339,7 +357,8 @@
       "startDate": "2026-11-16",
       "endDate": "2026-11-16",
       "evidence": [],
-      "createdAt": 1795108271666
+      "createdAt": 1795108271666,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mwnt5bvwbju1",
@@ -352,7 +371,8 @@
       "startDate": "2026-11-16",
       "endDate": "2026-11-16",
       "evidence": [],
-      "createdAt": 1795108324917
+      "createdAt": 1795108324917,
+      "assessorId": "michael-constantino"
     },
     {
       "id": "mwti7aoxzgiq",
@@ -365,7 +385,8 @@
       "startDate": "2026-11-22",
       "endDate": "2026-11-22",
       "evidence": [],
-      "createdAt": 1795452738591
+      "createdAt": 1795452738591,
+      "assessorId": "david-christian-nigel-spiers"
     },
     {
       "id": "mwtq3w33geev",
@@ -378,7 +399,8 @@
       "startDate": "2026-11-23",
       "endDate": "2026-11-23",
       "evidence": [],
-      "createdAt": 1795466016011
+      "createdAt": 1795466016011,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mx3ady6hvzxk",
@@ -391,7 +413,8 @@
       "startDate": "2026-11-23",
       "endDate": "2026-11-23",
       "evidence": [],
-      "createdAt": 1796044273282
+      "createdAt": 1796044273282,
+      "assessorId": "michael-constantino"
     },
     {
       "id": "mx3afclrw2t9",
@@ -404,7 +427,8 @@
       "startDate": "2026-11-29",
       "endDate": "2026-11-29",
       "evidence": [],
-      "createdAt": 1796044338534
+      "createdAt": 1796044338534,
+      "assessorId": "louise-o-gorman"
     },
     {
       "id": "mx3rkdrdh8ou",
@@ -417,7 +441,8 @@
       "startDate": "2026-11-30",
       "endDate": "2026-11-30",
       "evidence": [],
-      "createdAt": 1796073126846
+      "createdAt": 1796073126846,
+      "assessorId": "susan-baker"
     },
     {
       "id": "mx3sm75d58o9",
@@ -430,7 +455,8 @@
       "startDate": "2026-11-30",
       "endDate": "2026-11-30",
       "evidence": [],
-      "createdAt": 1796074891043
+      "createdAt": 1796074891043,
+      "assessorId": "michael-constantino"
     },
     {
       "id": "mx3sp14pvx73",
@@ -443,7 +469,8 @@
       "startDate": "2026-09-01",
       "endDate": "2026-11-26",
       "evidence": [],
-      "createdAt": 1796075023445
+      "createdAt": 1796075023445,
+      "assessorId": "john-tuffen"
     },
     {
       "id": "mx3u4ykacoe0",
@@ -456,7 +483,8 @@
       "startDate": "2026-11-04",
       "endDate": "2026-11-25",
       "evidence": [],
-      "createdAt": 1796077446147
+      "createdAt": 1796077446147,
+      "assessorId": "celia-bisceglie-bea-cassidy"
     },
     {
       "id": "mx7rb6zp7008",
@@ -469,7 +497,8 @@
       "startDate": "2026-12-02",
       "endDate": "2026-12-02",
       "evidence": [],
-      "createdAt": 1796314563097
+      "createdAt": 1796314563097,
+      "assessorId": "bea-cassidy-celia-bisceglie"
     },
     {
       "id": "mx7rbribm5db",
@@ -477,12 +506,65 @@
       "activity": "Backstage",
       "referenceId": "weekly",
       "reference": "Weekly",
+      "category": "Arts and Culture",
       "hours": 1,
+      "assessorId": "john-tuffen",
       "assessor": "John Tuffen",
       "startDate": "2026-12-03",
       "endDate": "2026-12-03",
       "evidence": [],
-      "createdAt": 1796314589443
+      "createdAt": 1796314589443,
+      "updatedAt": 1796317584424
+    }
+  ],
+  "assessors": [
+    {
+      "id": "susan-baker",
+      "name": "Susan Baker"
+    },
+    {
+      "id": "mrs-greelish",
+      "name": "Mrs Greelish"
+    },
+    {
+      "id": "mr-constantino",
+      "name": "Mr Constantino"
+    },
+    {
+      "id": "miss-clegg",
+      "name": "Miss Clegg?"
+    },
+    {
+      "id": "miss-greelish",
+      "name": "Miss Greelish"
+    },
+    {
+      "id": "richard-sawyer",
+      "name": "Richard Sawyer"
+    },
+    {
+      "id": "michael-constantino",
+      "name": "Michael Constantino"
+    },
+    {
+      "id": "david-christian-nigel-spiers",
+      "name": "David Christian / Nigel Spiers"
+    },
+    {
+      "id": "louise-o-gorman",
+      "name": "Louise O'Gorman"
+    },
+    {
+      "id": "john-tuffen",
+      "name": "John Tuffen"
+    },
+    {
+      "id": "celia-bisceglie-bea-cassidy",
+      "name": "Celia Bisceglie / Bea Cassidy"
+    },
+    {
+      "id": "bea-cassidy-celia-bisceglie",
+      "name": "Bea Cassidy / Celia Bisceglie"
     }
   ]
 }
