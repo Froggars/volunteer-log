@@ -494,13 +494,15 @@
       "activity": "Backstage",
       "referenceId": "musical-theatre-showcase-rehearsals",
       "reference": "Musical Theatre Showcase Rehearsals",
+      "category": "Arts and Culture",
       "hours": 1.5,
+      "assessorId": "bea-cassidy-celia-bisceglie",
       "assessor": "Bea Cassidy / Celia Bisceglie",
       "startDate": "2026-12-02",
       "endDate": "2026-12-02",
       "evidence": [],
       "createdAt": 1796314563097,
-      "assessorId": "bea-cassidy-celia-bisceglie"
+      "updatedAt": 1796317605362
     },
     {
       "id": "mx7rbribm5db",
