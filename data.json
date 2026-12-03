@@ -225,13 +225,15 @@
       "activity": "Keep Sailing",
       "referenceId": "island-barn",
       "reference": "Volunteer Assistant Instructor",
+      "category": "Sports Leadership",
       "hours": 23.25,
+      "assessorId": "richard-sawyer",
       "assessor": "Richard Sawyer",
       "startDate": "2026-10-20",
       "endDate": "2026-10-22",
       "evidence": [],
       "createdAt": 1792702820239,
-      "assessorId": "richard-sawyer"
+      "updatedAt": 1796317739864
     },
     {
       "id": "mvl509quggl3",
