@@ -144,13 +144,15 @@
       "activity": "HWS Parents",
       "referenceId": "open-evening",
       "reference": "Open evening",
+      "category": "School Leadership",
       "hours": 4,
+      "assessorId": "mr-constantino",
       "assessor": "Mr Constantino",
       "startDate": "2026-09-24",
       "endDate": "2026-09-24",
       "evidence": [],
       "createdAt": 1791240131363,
-      "assessorId": "mr-constantino"
+      "updatedAt": 1796317854550
     },
     {
       "id": "muvu6lpddaym",
