@@ -9,8 +9,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d222a;--tx:#e9ecf1;--mut:#98a2b3;--bd:#323945;--ac:#5fc08e;--acx:#0d1a13;--err:#f97066}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 12px}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 6px}
 .sub{color:var(--mut);margin:0 0 18px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:18px}
 label{display:block;font-weight:600;font-size:.85rem;margin:10px 0 4px}
@@ -22,13 +22,19 @@ button.g{background:transparent;color:var(--ac);border:1px solid var(--bd);paddi
 button.x{background:transparent;color:var(--err);padding:4px 8px}
 .ev{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px}
 .tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:640px}
+table{border-collapse:collapse;width:100%;min-width:780px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
 th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
 a{color:var(--ac)}.ei{display:block;margin-bottom:2px;word-break:break-word}
 .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
 .bar select{width:auto;min-width:180px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
 .tot{font-weight:700}.msg{color:var(--err);margin-top:8px;min-height:1.2em}.mut{color:var(--mut)}
+.pill{display:inline-block;padding:2px 9px;border:1px solid var(--bd);border-radius:999px;font-size:.8rem;white-space:nowrap}
+.bycat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+/* Owner-only content: hidden unless a GitHub token is connected */
+body:not(.owner) .own{display:none!important}
+body.owner #conn{display:none}
 </style>
 </head>
 <body>
@@ -42,7 +48,7 @@ a{color:var(--ac)}.ei{display:block;margin-bottom:2px;word-break:break-word}
 <div class="row"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"><div><button id="connect" type="button">Connect</button></div></div>
 </div>
 
-<div class="card" id="formCard">
+<div class="card own" id="formCard">
 <h2 id="formTitle">Submit a new log</h2>
 <div class="row">
 <div><label for="date">Start date</label><input id="date" type="date"></div>
@@ -55,8 +61,12 @@ a{color:var(--ac)}.ei{display:block;margin-bottom:2px;word-break:break-word}
 <div id="actDesc" class="mut" style="margin-top:6px;font-size:.85rem"></div></div>
 <div><label for="ref">Specific reference</label><select id="ref"></select>
 <input id="newRef" placeholder="New reference (e.g. session, event or project)" style="display:none;margin-top:8px"></div>
+</div>
+<div class="row">
+<div><label for="cat">Category</label><select id="cat"></select></div>
 <div><label for="hours">Hours logged</label><input id="hours" type="number" min="0.25" step="0.25" placeholder="e.g. 2.5"></div>
-<div><label for="assessor">Assessor</label><input id="assessor" placeholder="Teacher / supervisor"></div>
+<div><label for="assessor">Assessor</label><select id="assessor"></select>
+<input id="newAssessor" placeholder="New assessor name (teacher / supervisor)" style="display:none;margin-top:8px"></div>
 </div>
 <label>Evidence <span class="mut" style="font-weight:400">(a link or a note – add as many as you like)</span></label>
 <div id="evs"></div>
@@ -66,34 +76,53 @@ a{color:var(--ac)}.ei{display:block;margin-bottom:2px;word-break:break-word}
 </div>
 
 <div class="card">
-<div class="bar"><h2 style="margin:0">Log table</h2><select id="fAct"></select></div>
+<div class="bar"><h2 style="margin:0">Log table</h2><div class="filters"><select id="fCat"></select><select id="fAct"></select></div></div>
 <div class="bar"><span class="tot" id="total"></span><span class="mut"><span id="status">Loading…</span> <button class="x" id="disc" type="button" style="display:none">Disconnect</button></span></div>
-<div class="tw"><table><thead><tr><th>Dates</th><th>Activity</th><th>Reference</th><th>Hours</th><th>Evidence</th><th>Assessor</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="bycat" id="byCat"></div>
+<div class="tw"><table><thead><tr><th>Dates</th><th>Activity</th><th>Category</th><th>Reference</th><th>Hours</th><th>Evidence</th><th>Assessor</th><th class="own"></th></tr></thead><tbody id="rows"></tbody></table></div>
 </div>
-<div class="card"><h2>Manage activities and references</h2><div id="manage"></div></div>
+
+<div class="card own" id="manageCard"><h2>Manage activities, references and assessors</h2><div id="manage"></div></div>
 </main>
 <script>
 /* ====== EDIT THESE THREE LINES ====== */
 const CFG={owner:"Froggars",repo:"volunteer-log",branch:"main",path:"data.json"};
 /* ==================================== */
+const CATS=["Academic Leadership","Sports Leadership","Digital Leadership","School Leadership","Arts and Culture","Environment and Sustainability","Community Service","Everyone is welcome"];
 const $=id=>document.getElementById(id);
 const NEW="__new__";
 const API=`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${CFG.path}`;
-let D={activities:[],logs:[]},editId=null;
+let D={activities:[],assessors:[],logs:[]},editId=null;
 const tok=()=>localStorage.getItem("vlog_token")||"";
 const hdr=()=>({Accept:"application/vnd.github+json",Authorization:"Bearer "+tok()});
 const slug=s=>s.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const same=(a,b)=>(a||"").trim().toLowerCase()===(b||"").trim().toLowerCase();
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p){a==="class"?e.className=p[a]:a==="text"?e.textContent=p[a]:e[a]=p[a]}k.forEach(c=>e.append(c));return e};
 const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,"")),c=>c.charCodeAt(0)));
 const enc=t=>{let s="";new TextEncoder().encode(t).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
 const fmtD=l=>{const s=l.startDate||"",e=l.endDate||s;return s===e?s:s+" → "+e};
 
+/* Fill in missing lists; build the assessor list from older logs that only stored a name */
+function norm(d){
+  d=d||{};d.activities=d.activities||[];d.logs=d.logs||[];
+  if(!Array.isArray(d.assessors)){
+    d.assessors=[];
+    d.logs.forEach(l=>{
+      const n=(l.assessor||"").trim();if(!n)return;
+      let s=d.assessors.find(x=>same(x.name,n));
+      if(!s){let id=slug(n)||rid();if(d.assessors.some(x=>x.id===id))id+="-"+rid().slice(-4);s={id,name:n};d.assessors.push(s)}
+      l.assessorId=s.id;
+    });
+  }
+  return d;
+}
+
 async function apiGet(){
   const r=await fetch(API+"?ref="+CFG.branch+"&t="+Date.now(),{headers:hdr()});
-  if(r.status===404)return{data:{activities:[],logs:[]},sha:null};
+  if(r.status===404)return{data:norm({}),sha:null};
   if(!r.ok)throw new Error("GitHub error "+r.status+(r.status===401?" – check your token":r.status===403?" – check token permissions":""));
-  const j=await r.json(),d=JSON.parse(dec(j.content));
-  d.activities=d.activities||[];d.logs=d.logs||[];return{data:d,sha:j.sha};
+  const j=await r.json();return{data:norm(JSON.parse(dec(j.content))),sha:j.sha};
 }
 async function apiPut(data,sha,message){
   const body={message,content:enc(JSON.stringify(data,null,2)),branch:CFG.branch};if(sha)body.sha=sha;
@@ -110,23 +139,26 @@ async function save(message,mutate){
 async function load(){
   try{
     if(tok())D=(await apiGet()).data;
-    else{const r=await fetch(CFG.path+"?t="+Date.now());D=r.ok?await r.json():{activities:[],logs:[]}}
-    D.activities=D.activities||[];D.logs=D.logs||[];
+    else{const r=await fetch(CFG.path+"?t="+Date.now());D=norm(r.ok?await r.json():{})}
     $("status").textContent=tok()?"Connected to GitHub":"Read-only";
-  }catch(e){$("status").textContent=e.message}
+  }catch(e){D=norm(D);$("status").textContent=e.message}
   fillSelects();renderRows();
 }
 function syncConn(){
   const on=!!tok();
-  $("conn").style.display=on?"none":"block";$("disc").style.display=on?"inline":"none";
+  document.body.classList.toggle("owner",on);
+  $("disc").style.display=on?"inline":"none";
   $("submit").disabled=!on;
-  if(!on)$("msg").textContent="Connect to GitHub above to save logs.";else if($("msg").textContent.startsWith("Connect"))$("msg").textContent="";
+  if(!on&&editId)resetForm();
 }
 $("connect").onclick=()=>{const t=$("tok").value.trim();if(!t)return;localStorage.setItem("vlog_token",t);$("tok").value="";syncConn();load()};
 $("disc").onclick=()=>{localStorage.removeItem("vlog_token");syncConn();load()};
 
 $("date").valueAsDate=new Date();$("endDate").valueAsDate=new Date();
 $("date").onchange=()=>{if(!$("endDate").value||$("endDate").value<$("date").value)$("endDate").value=$("date").value};
+
+$("cat").append(el("option",{value:"",text:"Choose a category…"}),...CATS.map(c=>el("option",{value:c,text:c})));
+$("fCat").append(el("option",{value:"",text:"All categories"}),...CATS.map(c=>el("option",{value:c,text:c})));
 
 function addEvRow(v=""){
   const r=el("div",{class:"ev"});
@@ -137,14 +169,16 @@ function addEvRow(v=""){
 $("addEv").onclick=()=>addEvRow();addEvRow();
 
 const sorted=a=>[...a].sort((x,y)=>x.name.localeCompare(y.name));
+const keep=(sel,v)=>{sel.value=[...sel.options].some(o=>o.value===v)?v:""};
 function fillSelects(){
-  const cur=$("act").value,curF=$("fAct").value,names=sorted(D.activities);
+  const cur=$("act").value,curF=$("fAct").value,curS=$("assessor").value,names=sorted(D.activities);
   $("act").replaceChildren(el("option",{value:"",text:"Choose an activity…"}),...names.map(a=>el("option",{value:a.id,text:a.name})),el("option",{value:NEW,text:"＋ Add a new activity…"}));
   $("fAct").replaceChildren(el("option",{value:"",text:"All activities"}),...names.map(a=>el("option",{value:a.id,text:a.name})));
-  $("act").value=[...$("act").options].some(o=>o.value===cur)?cur:"";
-  $("fAct").value=[...$("fAct").options].some(o=>o.value===curF)?curF:"";
-  showAct();
+  $("assessor").replaceChildren(el("option",{value:"",text:"Choose an assessor…"}),...sorted(D.assessors).map(s=>el("option",{value:s.id,text:s.name})),el("option",{value:NEW,text:"＋ Add a new assessor…"}));
+  keep($("act"),cur);keep($("fAct"),curF);keep($("assessor"),curS);
+  showAct();showAssessor();
 }
+function showAssessor(){$("newAssessor").style.display=$("assessor").value===NEW?"block":"none"}
 function showAct(){
   const v=$("act").value,isNew=v===NEW,a=D.activities.find(x=>x.id===v);
   $("newAct").style.display=isNew?"block":"none";$("newDesc").style.display=isNew?"block":"none";
@@ -160,14 +194,24 @@ function fillRef(){
   $("ref").value=v===NEW?NEW:([...$("ref").options].some(o=>o.value===cur)?cur:"");
   $("newRef").style.display=$("ref").value===NEW?"block":"none";
 }
-$("act").onchange=showAct;$("ref").onchange=fillRef;$("fAct").onchange=renderRows;
+$("act").onchange=()=>{
+  showAct();
+  /* Suggest the category last used for this activity */
+  if(!$("cat").value){
+    const last=D.logs.filter(l=>l.activityId===$("act").value&&l.category).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+    if(last)$("cat").value=last.category;
+  }
+};
+$("ref").onchange=fillRef;$("assessor").onchange=showAssessor;
+$("fAct").onchange=renderRows;$("fCat").onchange=renderRows;
 
 function renderRows(){
-  const f=$("fAct").value;
-  const list=D.logs.filter(l=>!f||l.activityId===f).sort((a,b)=>(b.startDate||"").localeCompare(a.startDate||"")||(b.createdAt||0)-(a.createdAt||0));
-  const tb=$("rows");tb.replaceChildren();let sum=0;
+  const f=$("fAct").value,fc=$("fCat").value,on=!!tok();
+  const list=D.logs.filter(l=>(!f||l.activityId===f)&&(!fc||l.category===fc)).sort((a,b)=>(b.startDate||"").localeCompare(a.startDate||"")||(b.createdAt||0)-(a.createdAt||0));
+  const tb=$("rows");tb.replaceChildren();let sum=0;const byCat={};
   list.forEach(l=>{
-    sum+=Number(l.hours)||0;
+    const h=Number(l.hours)||0;sum+=h;
+    const ck=l.category||"Unclassified";byCat[ck]=(byCat[ck]||0)+h;
     const evc=el("td");
     (l.evidence||[]).forEach(e=>{
       const t=e.text||"";
@@ -176,11 +220,15 @@ function renderRows(){
     if(!(l.evidence||[]).length)evc.append(el("span",{class:"mut",text:"—"}));
     const a=D.activities.find(x=>x.id===l.activityId),act=el("td",{text:l.activity||""});
     if(a&&a.description)act.append(el("div",{class:"mut",style:"font-size:.8rem;margin-top:2px",text:a.description}));
-    const del=el("td");if(tok())del.append(el("button",{class:"g",text:"Edit",onclick:()=>startEdit(l)}),el("button",{class:"x",text:"Delete",onclick:()=>delLog(l.id)}));
-    tb.append(el("tr",{},el("td",{text:fmtD(l)}),act,el("td",{text:l.reference||"—"}),el("td",{text:String(l.hours)}),evc,el("td",{text:l.assessor||""}),del));
+    const cat=el("td");cat.append(l.category?el("span",{class:"pill",text:l.category}):el("span",{class:"mut",text:"—"}));
+    const s=D.assessors.find(x=>x.id===l.assessorId);
+    const tools=el("td",{class:"own"});
+    if(on)tools.append(el("button",{class:"g",text:"Edit",onclick:()=>startEdit(l)}),el("button",{class:"x",text:"Delete",onclick:()=>delLog(l.id)}));
+    tb.append(el("tr",{},el("td",{text:fmtD(l)}),act,cat,el("td",{text:l.reference||"—"}),el("td",{text:String(l.hours)}),evc,el("td",{text:(s?s.name:l.assessor)||"—"}),tools));
   });
-  if(!list.length)tb.append(el("tr",{},el("td",{colSpan:7,class:"mut",text:"No logs yet."})));
+  if(!list.length)tb.append(el("tr",{},el("td",{colSpan:8,class:"mut",text:"No logs yet."})));
   $("total").textContent="Total: "+(Math.round(sum*100)/100)+" hours ("+list.length+" logs)";
+  $("byCat").replaceChildren(...[...CATS,"Unclassified"].filter(c=>byCat[c]).map(c=>el("span",{class:"pill",text:c+": "+(Math.round(byCat[c]*100)/100)+" h"})));
   renderManage();
 }
 async function delLog(id){
@@ -190,34 +238,42 @@ async function delLog(id){
 
 $("submit").onclick=async()=>{
   const msg=$("msg");msg.style.color="";msg.textContent="";
-  const assessor=$("assessor").value.trim(),hours=parseFloat($("hours").value),date=$("date").value,endDate=$("endDate").value||date;
-  let aid=$("act").value,aname="",adesc="",rid=$("ref").value,rname="";
+  const hours=parseFloat($("hours").value),date=$("date").value,endDate=$("endDate").value||date,cat=$("cat").value;
+  let aid=$("act").value,aname="",adesc="",rid_=$("ref").value,rname="",sid=$("assessor").value,sname="";
+  const isNewS=sid===NEW;
   if(!date)return msg.textContent="Please enter a start date.";
   if(endDate<date)return msg.textContent="The end date can't be before the start date.";
   if(!aid)return msg.textContent="Please choose an activity.";
   if(aid===NEW){aname=$("newAct").value.trim();adesc=$("newDesc").value.trim();aid=slug(aname);if(!aid)return msg.textContent="Please name the new activity."}
-  if(!rid)return msg.textContent="Please choose a reference for the activity.";
-  if(rid===NEW){rname=$("newRef").value.trim();rid=slug(rname);if(!rid)return msg.textContent="Please name the new reference."}
+  if(!rid_)return msg.textContent="Please choose a reference for the activity.";
+  if(rid_===NEW){rname=$("newRef").value.trim();rid_=slug(rname);if(!rid_)return msg.textContent="Please name the new reference."}
+  if(!cat)return msg.textContent="Please choose a category.";
   if(!(hours>0))return msg.textContent="Please enter the hours logged.";
-  if(!assessor)return msg.textContent="Please enter an assessor.";
-  const eid=editId;
-  const logId=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  if(!sid)return msg.textContent="Please choose an assessor.";
+  if(isNewS){sname=$("newAssessor").value.trim();if(!sname)return msg.textContent="Please name the new assessor."}
+  else sname=(D.assessors.find(x=>x.id===sid)||{}).name||"";
+  const eid=editId,logId=rid();let savedSid="";
   const evidence=[...$("evs").querySelectorAll("input")].map(i=>i.value.trim()).filter(Boolean).map(text=>({text}));
   $("submit").disabled=true;msg.textContent="Saving…";
   try{
-    await save("Add log",d=>{
+    await save(eid?"Edit log":"Add log",d=>{
       let a=d.activities.find(x=>x.id===aid);
       if(!a){a={id:aid,name:aname,description:adesc,refs:[]};d.activities.push(a)}
       a.refs=a.refs||[];
-      let r=a.refs.find(x=>x.id===rid)||a.refs.find(x=>x.name===rname);
-      if(!r){r={id:rid,name:rname||rid};a.refs.push(r)}
-      const entry={id:logId,activityId:a.id,activity:a.name,referenceId:r.id,reference:r.name,hours,assessor,startDate:date,endDate,evidence,createdAt:Date.now()};
+      let r=a.refs.find(x=>x.id===rid_)||a.refs.find(x=>x.name===rname);
+      if(!r){r={id:rid_,name:rname||rid_};a.refs.push(r)}
+      let s=isNewS?d.assessors.find(x=>same(x.name,sname)):d.assessors.find(x=>x.id===sid);
+      if(!s){let id=isNewS?(slug(sname)||rid()):sid;if(d.assessors.some(x=>x.id===id))id+="-"+rid().slice(-4);s={id,name:sname};d.assessors.push(s)}
+      savedSid=s.id;
+      const entry={id:logId,activityId:a.id,activity:a.name,referenceId:r.id,reference:r.name,category:cat,hours,assessorId:s.id,assessor:s.name,startDate:date,endDate,evidence,createdAt:Date.now()};
       const i=eid?d.logs.findIndex(x=>x.id===eid):-1;
       if(i>=0){entry.id=eid;entry.createdAt=d.logs[i].createdAt;entry.updatedAt=Date.now();d.logs[i]=entry}else d.logs.push(entry);
     });
     resetForm();
     if(eid){$("date").valueAsDate=new Date();$("endDate").valueAsDate=new Date()}
-    fillSelects();renderRows();
+    fillSelects();
+    if(!eid){$("assessor").value=savedSid;showAssessor()}
+    renderRows();
     msg.style.color="var(--ac)";msg.textContent=eid?"Changes saved to GitHub.":"Log saved to GitHub.";
     setTimeout(()=>{msg.textContent="";msg.style.color=""},4000);
   }catch(e){msg.textContent="Could not save: "+e.message}
@@ -225,16 +281,17 @@ $("submit").onclick=async()=>{
 };
 
 function resetForm(){
-  if(editId)$("assessor").value="";
+  if(editId){$("assessor").value="";$("cat").value=""}
   editId=null;$("formTitle").textContent="Submit a new log";$("submit").textContent="Submit log";$("cancelEdit").style.display="none";
   $("hours").value="";$("evs").replaceChildren();addEvRow();
-  $("act").value="";$("newAct").value="";$("newDesc").value="";$("newRef").value="";showAct();
+  $("act").value="";$("newAct").value="";$("newDesc").value="";$("newRef").value="";$("newAssessor").value="";
+  showAct();showAssessor();
 }
 $("cancelEdit").onclick=()=>{resetForm();$("msg").textContent=""};
 function startEdit(l){
   resetForm();editId=l.id;
   $("date").value=l.startDate||"";$("endDate").value=l.endDate||l.startDate||"";
-  $("hours").value=l.hours;$("assessor").value=l.assessor||"";
+  $("hours").value=l.hours;$("cat").value=l.category||"";
   const a=D.activities.find(x=>x.id===l.activityId);
   if(a){
     $("act").value=a.id;showAct();
@@ -245,6 +302,9 @@ function startEdit(l){
     $("ref").value=NEW;$("newRef").value=l.reference||"";
   }
   fillRef();
+  const s=D.assessors.find(x=>x.id===l.assessorId)||D.assessors.find(x=>same(x.name,l.assessor));
+  if(s)$("assessor").value=s.id;else if(l.assessor){$("assessor").value=NEW;$("newAssessor").value=l.assessor}
+  showAssessor();
   $("evs").replaceChildren();
   (l.evidence||[]).forEach(e=>addEvRow(e.text||""));if(!(l.evidence||[]).length)addEvRow();
   $("formTitle").textContent="Edit log";$("submit").textContent="Save changes";$("cancelEdit").style.display="inline-block";
@@ -256,8 +316,9 @@ const plural=n=>n+" log"+(n===1?"":"s");
 async function run(message,fn){try{await save(message,fn);fillSelects();renderRows()}catch(e){alert(e.message)}}
 function renderManage(){
   const box=$("manage");box.replaceChildren();
-  if(!D.activities.length){box.append(el("p",{class:"mut",text:"No activities yet."}));return}
   const on=!!tok();
+  box.append(el("h3",{text:"Activities and references"}));
+  if(!D.activities.length)box.append(el("p",{class:"mut",text:"No activities yet – add one from the form."}));
   sorted(D.activities).forEach(a=>{
     const n=D.logs.filter(l=>l.activityId===a.id).length;
     const info=el("div",{},el("strong",{text:a.name}),el("span",{class:"mut",text:" · "+plural(n)}));
@@ -270,6 +331,15 @@ function renderManage(){
         el("div",{},...(on?[btn("Rename","g",()=>renameRef(a,r)),btn("Delete","x",()=>delRef(a,r))]:[]))));
     });
     if(!(a.refs||[]).length)box.append(el("div",{class:"mut",style:"margin-left:18px;font-size:.85rem",text:"No references"}));
+  });
+
+  box.append(el("div",{class:"bar",style:"margin:26px 0 6px"},el("h3",{style:"margin:0",text:"Assessors"}),el("div",{},...(on?[btn("+ Add assessor","g",addAssessor)]:[]))));
+  if(!D.assessors.length)box.append(el("p",{class:"mut",text:"No assessors yet."}));
+  sorted(D.assessors).forEach(s=>{
+    const n=D.logs.filter(l=>l.assessorId===s.id).length;
+    box.append(el("div",{class:"bar",style:"margin:0;padding:4px 0;border-bottom:1px solid var(--bd)"},
+      el("span",{text:s.name+" · "+plural(n)}),
+      el("div",{},...(on?[btn("Rename","g",()=>renameAssessor(s)),btn("Delete","x",()=>delAssessor(s))]:[]))));
   });
 }
 async function editAct(a){
@@ -292,6 +362,26 @@ async function delRef(a,r){
   const n=D.logs.filter(l=>l.activityId===a.id&&l.referenceId===r.id).length;
   if(!confirm('Delete the reference "'+r.name+'"?'+(n?" Its "+plural(n)+" will stay in the table.":"")))return;
   run("Delete reference",d=>{const x=d.activities.find(y=>y.id===a.id);if(x)x.refs=(x.refs||[]).filter(z=>z.id!==r.id)});
+}
+async function addAssessor(){
+  const name=prompt("Assessor name (teacher / supervisor):","");if(name===null)return;
+  const n=name.trim();if(!n)return alert("The name can't be empty.");
+  if(D.assessors.some(x=>same(x.name,n)))return alert("That assessor already exists.");
+  run("Add assessor",d=>{
+    if(d.assessors.some(x=>same(x.name,n)))return;
+    let id=slug(n)||rid();if(d.assessors.some(x=>x.id===id))id+="-"+rid().slice(-4);
+    d.assessors.push({id,name:n});
+  });
+}
+async function renameAssessor(s){
+  const name=prompt("Assessor name:",s.name);if(name===null)return;
+  const n=name.trim();if(!n)return alert("The name can't be empty.");
+  run("Rename assessor",d=>{const x=d.assessors.find(y=>y.id===s.id);if(!x)return;x.name=n;d.logs.forEach(l=>{if(l.assessorId===s.id)l.assessor=n})});
+}
+async function delAssessor(s){
+  const n=D.logs.filter(l=>l.assessorId===s.id).length;
+  if(!confirm('Delete the assessor "'+s.name+'"?'+(n?" Their name will stay on "+plural(n)+" in the table.":"")))return;
+  run("Delete assessor",d=>{d.assessors=d.assessors.filter(x=>x.id!==s.id)});
 }
 
 syncConn();load();
