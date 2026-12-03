@@ -408,13 +408,15 @@
       "activity": "HWS ESports Coordinator",
       "referenceId": "taster-tryouts",
       "reference": "Taster / Tryouts",
+      "category": "School Leadership",
       "hours": 1.2,
+      "assessorId": "michael-constantino",
       "assessor": "Michael Constantino",
       "startDate": "2026-11-23",
       "endDate": "2026-11-23",
       "evidence": [],
       "createdAt": 1796044273282,
-      "assessorId": "michael-constantino"
+      "updatedAt": 1796317640693
     },
     {
       "id": "mx3afclrw2t9",
