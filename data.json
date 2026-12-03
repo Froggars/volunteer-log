@@ -450,13 +450,15 @@
       "activity": "HWS ESports Coordinator",
       "referenceId": "weekly",
       "reference": "Weekly",
+      "category": "School Leadership",
       "hours": 1,
+      "assessorId": "michael-constantino",
       "assessor": "Michael Constantino",
       "startDate": "2026-11-30",
       "endDate": "2026-11-30",
       "evidence": [],
       "createdAt": 1796074891043,
-      "assessorId": "michael-constantino"
+      "updatedAt": 1796317614358
     },
     {
       "id": "mx3sp14pvx73",
