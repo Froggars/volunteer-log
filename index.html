@@ -101,7 +101,8 @@ const same=(a,b)=>(a||"").trim().toLowerCase()===(b||"").trim().toLowerCase();
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p){a==="class"?e.className=p[a]:a==="text"?e.textContent=p[a]:e[a]=p[a]}k.forEach(c=>e.append(c));return e};
 const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,"")),c=>c.charCodeAt(0)));
 const enc=t=>{let s="";new TextEncoder().encode(t).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
-const fmtD=l=>{const s=l.startDate||"",e=l.endDate||s;return s===e?s:s+" → "+e};
+const ukD=s=>{if(!s)return"";const[y,m,d]=s.split("-");return d+"/"+m+"/"+y};
+const fmtD=l=>{const s=l.startDate||"",e=l.endDate||s;return s===e?ukD(s):ukD(s)+" → "+ukD(e)};
 
 /* Fill in missing lists; build the assessor list from older logs that only stored a name */
 function norm(d){
@@ -194,15 +195,24 @@ function fillRef(){
   $("ref").value=v===NEW?NEW:([...$("ref").options].some(o=>o.value===cur)?cur:"");
   $("newRef").style.display=$("ref").value===NEW?"block":"none";
 }
-$("act").onchange=()=>{
-  showAct();
-  /* Suggest the category last used for this activity */
-  if(!$("cat").value){
-    const last=D.logs.filter(l=>l.activityId===$("act").value&&l.category).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
-    if(last)$("cat").value=last.category;
-  }
-};
-$("ref").onchange=fillRef;$("assessor").onchange=showAssessor;
+
+/* Load the remembered category for the chosen activity + reference (you can still change it) */
+const newest=(x,y)=>(y.updatedAt||y.createdAt||0)-(x.updatedAt||x.createdAt||0);
+function refCategory(aid,refId){
+  const a=D.activities.find(x=>x.id===aid);if(!a)return"";
+  const r=(a.refs||[]).find(x=>x.id===refId);
+  if(r&&r.category)return r.category;
+  if(r){const l=D.logs.filter(l=>l.activityId===aid&&l.referenceId===r.id&&l.category).sort(newest)[0];if(l)return l.category}
+  const l=D.logs.filter(l=>l.activityId===aid&&l.category).sort(newest)[0];
+  return l?l.category:"";
+}
+function autoCat(){
+  const c=refCategory($("act").value,$("ref").value);
+  if(c&&CATS.includes(c))$("cat").value=c;
+}
+$("act").onchange=()=>{showAct();autoCat()};
+$("ref").onchange=()=>{fillRef();autoCat()};
+$("assessor").onchange=showAssessor;
 $("fAct").onchange=renderRows;$("fCat").onchange=renderRows;
 
 function renderRows(){
@@ -262,6 +272,7 @@ $("submit").onclick=async()=>{
       a.refs=a.refs||[];
       let r=a.refs.find(x=>x.id===rid_)||a.refs.find(x=>x.name===rname);
       if(!r){r={id:rid_,name:rname||rid_};a.refs.push(r)}
+      r.category=cat; /* remember this category for next time */
       let s=isNewS?d.assessors.find(x=>same(x.name,sname)):d.assessors.find(x=>x.id===sid);
       if(!s){let id=isNewS?(slug(sname)||rid()):sid;if(d.assessors.some(x=>x.id===id))id+="-"+rid().slice(-4);s={id,name:sname};d.assessors.push(s)}
       savedSid=s.id;
@@ -326,8 +337,11 @@ function renderManage(){
     box.append(el("div",{class:"bar",style:"margin:14px 0 4px"},info,el("div",{},...(on?[btn("Edit","g",()=>editAct(a)),btn("Delete","x",()=>delAct(a))]:[]))));
     (a.refs||[]).forEach(r=>{
       const m=D.logs.filter(l=>l.activityId===a.id&&l.referenceId===r.id).length;
+      const c=refCategory(a.id,r.id);
+      const label=el("span",{text:r.name+" · "+plural(m)+" "});
+      if(c)label.append(el("span",{class:"pill",text:c}));
       box.append(el("div",{class:"bar",style:"margin:0 0 0 18px;padding:4px 0;border-bottom:1px solid var(--bd)"},
-        el("span",{text:r.name+" · "+plural(m)}),
+        label,
         el("div",{},...(on?[btn("Rename","g",()=>renameRef(a,r)),btn("Delete","x",()=>delRef(a,r))]:[]))));
     });
     if(!(a.refs||[]).length)box.append(el("div",{class:"mut",style:"margin-left:18px;font-size:.85rem",text:"No references"}));
