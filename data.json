@@ -457,6 +457,19 @@
       "endDate": "2026-11-25",
       "evidence": [],
       "createdAt": 1796077446147
+    },
+    {
+      "id": "mx7rb6zp7008",
+      "activityId": "backstage",
+      "activity": "Backstage",
+      "referenceId": "musical-theatre-showcase-rehearsals",
+      "reference": "Musical Theatre Showcase Rehearsals",
+      "hours": 1.5,
+      "assessor": "Bea Cassidy / Celia Bisceglie",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-02",
+      "evidence": [],
+      "createdAt": 1796314563097
     }
   ]
 }
