@@ -197,13 +197,15 @@
       "activity": "HWS Parents",
       "referenceId": "tour",
       "reference": "Tour",
+      "category": "School Leadership",
       "hours": 4,
+      "assessorId": "miss-greelish",
       "assessor": "Miss Greelish",
       "startDate": "2026-10-12",
       "endDate": "2026-10-12",
       "evidence": [],
       "createdAt": 1791835406744,
-      "assessorId": "miss-greelish"
+      "updatedAt": 1796317784443
     },
     {
       "id": "mv5onare27cl",
