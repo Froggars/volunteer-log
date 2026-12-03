@@ -571,21 +571,6 @@
       "evidence": [],
       "createdAt": 1796314589443,
       "updatedAt": 1796317584424
-    },
-    {
-      "id": "mx7tdcl0m8aw",
-      "activityId": "backstage",
-      "activity": "Backstage",
-      "referenceId": "weekly",
-      "reference": "Weekly",
-      "category": "Arts and Culture",
-      "hours": 1,
-      "assessorId": "john-tuffen",
-      "assessor": "John Tuffen",
-      "startDate": "2026-12-03",
-      "endDate": "2026-12-03",
-      "evidence": [],
-      "createdAt": 1796318022540
     }
   ],
   "assessors": [
