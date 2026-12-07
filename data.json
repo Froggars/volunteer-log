@@ -37,7 +37,8 @@
       "refs": [
         {
           "id": "weekly",
-          "name": "Weekly"
+          "name": "Weekly",
+          "category": "School Leadership"
         },
         {
           "id": "taster-tryouts",
@@ -571,6 +572,21 @@
       "evidence": [],
       "createdAt": 1796314589443,
       "updatedAt": 1796317584424
+    },
+    {
+      "id": "mxdsoi8ga45u",
+      "activityId": "hws-esports-coordinator",
+      "activity": "HWS ESports Coordinator",
+      "referenceId": "weekly",
+      "reference": "Weekly",
+      "category": "School Leadership",
+      "hours": 1,
+      "assessorId": "mr-constantino",
+      "assessor": "Mr Constantino",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07",
+      "evidence": [],
+      "createdAt": 1796679660628
     }
   ],
   "assessors": [
