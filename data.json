@@ -88,7 +88,8 @@
         },
         {
           "id": "musical-theatre-showcase-rehearsals",
-          "name": "Musical Theatre Showcase Rehearsals"
+          "name": "Musical Theatre Showcase Rehearsals",
+          "category": "Arts and Culture"
         }
       ]
     }
@@ -603,6 +604,21 @@
       "endDate": "2026-12-07",
       "evidence": [],
       "createdAt": 1796679697334
+    },
+    {
+      "id": "mxgi2x0ngrnf",
+      "activityId": "backstage",
+      "activity": "Backstage",
+      "referenceId": "musical-theatre-showcase-rehearsals",
+      "reference": "Musical Theatre Showcase Rehearsals",
+      "category": "Arts and Culture",
+      "hours": 1.5,
+      "assessorId": "celia-bisceglie-bea-cassidy",
+      "assessor": "Celia Bisceglie / Bea Cassidy",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
+      "evidence": [],
+      "createdAt": 1796843256007
     }
   ],
   "assessors": [
