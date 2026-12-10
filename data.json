@@ -17,6 +17,11 @@
         {
           "id": "training-courses",
           "name": "Training Courses"
+        },
+        {
+          "id": "greeting-new-cubs",
+          "name": "Greeting new cubs",
+          "category": "Community Service"
         }
       ]
     },
@@ -619,6 +624,21 @@
       "endDate": "2026-12-09",
       "evidence": [],
       "createdAt": 1796843256007
+    },
+    {
+      "id": "mxhxlawyds6x",
+      "activityId": "cubs-yl",
+      "activity": "Cubs YL",
+      "referenceId": "greeting-new-cubs",
+      "reference": "Greeting new cubs",
+      "category": "Community Service",
+      "hours": 1,
+      "assessorId": "susan-baker",
+      "assessor": "Susan Baker",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-10",
+      "evidence": [],
+      "createdAt": 1796929773973
     }
   ],
   "assessors": [
