@@ -649,12 +649,13 @@
       "reference": "Weekly",
       "category": "Arts and Culture",
       "hours": 1,
-      "assessorId": "susan-baker",
-      "assessor": "Susan Baker",
+      "assessorId": "john-tuffen",
+      "assessor": "John Tuffen",
       "startDate": "2026-12-10",
       "endDate": "2026-12-10",
       "evidence": [],
-      "createdAt": 1796929794265
+      "createdAt": 1796929794265,
+      "updatedAt": 1796929808811
     }
   ],
   "assessors": [
