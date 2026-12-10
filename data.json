@@ -89,7 +89,8 @@
       "refs": [
         {
           "id": "weekly",
-          "name": "Weekly"
+          "name": "Weekly",
+          "category": "Arts and Culture"
         },
         {
           "id": "musical-theatre-showcase-rehearsals",
@@ -639,6 +640,21 @@
       "endDate": "2026-12-10",
       "evidence": [],
       "createdAt": 1796929773973
+    },
+    {
+      "id": "mxhxlqjxnmss",
+      "activityId": "backstage",
+      "activity": "Backstage",
+      "referenceId": "weekly",
+      "reference": "Weekly",
+      "category": "Arts and Culture",
+      "hours": 1,
+      "assessorId": "susan-baker",
+      "assessor": "Susan Baker",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-10",
+      "evidence": [],
+      "createdAt": 1796929794265
     }
   ],
   "assessors": [
