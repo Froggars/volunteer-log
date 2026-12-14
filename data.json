@@ -656,6 +656,21 @@
       "evidence": [],
       "createdAt": 1796929794265,
       "updatedAt": 1796929808811
+    },
+    {
+      "id": "mxnxhmbakwbk",
+      "activityId": "hws-esports-coordinator",
+      "activity": "HWS ESports Coordinator",
+      "referenceId": "weekly",
+      "reference": "Weekly",
+      "category": "School Leadership",
+      "hours": 1,
+      "assessorId": "michael-constantino",
+      "assessor": "Michael Constantino",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-14",
+      "evidence": [],
+      "createdAt": 1797292399109
     }
   ],
   "assessors": [
